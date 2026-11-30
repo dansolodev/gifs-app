@@ -7,7 +7,7 @@ export const CustomHeader = ({ title, description }: Props) => {
     return (
         <div className="content-center">
             <h1>{title}</h1>
-            {description && <p>{description}</p>}
+            {description && <p data-testid="p-header-desc">{description}</p>}
         </div>
     );
 };

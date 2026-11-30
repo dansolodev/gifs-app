@@ -8,7 +8,9 @@ exports[`GifsApp > should render component properly 1`] = `
     <h1>
       Buscador de Gifs
     </h1>
-    <p>
+    <p
+      data-testid="p-header-desc"
+    >
       Descubre y comparte el Gif perfecto
     </p>
   </div>
