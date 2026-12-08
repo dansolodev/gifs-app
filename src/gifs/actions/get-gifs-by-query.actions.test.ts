@@ -1,14 +1,20 @@
-import { describe, expect, test } from 'vitest';
+import { beforeEach, describe, expect, test } from 'vitest';
 import AxiosMockAdapter from 'axios-mock-adapter';
 import { getGifsByQuery } from './get-gifs-by-query.actions';
 
 import { giphySearchResponseMock } from './../../../tests/mocks/giphy.response.data';
 import { giphyApi } from '../api/giphy.api';
+import { mockGifs } from '../../mock-data/gifs.mock';
 
 
 describe('getGifsByQuery', () => {
 
-    const axiosMock = new AxiosMockAdapter(giphyApi);
+    let axiosMock = new AxiosMockAdapter(giphyApi);
+
+    beforeEach(() => {
+        //axiosMock.reset();
+        axiosMock = new AxiosMockAdapter(giphyApi);
+    });
 
     /*test('should return a list of gifs', async () => {
         const gifs = await getGifsByQuery('Hollowknight');
@@ -39,4 +45,25 @@ describe('getGifsByQuery', () => {
             expect(typeof gif.height).toBe('number');
         });
     });
+
+    test('should return an empty list of gifs if query is empty', async () => {
+        axiosMock.restore();
+        const gifs = await getGifsByQuery('');
+
+        expect(gifs.length).toBe(0);
+    });
+
+    test('should handle error when the API returns an error', async () => {
+        axiosMock.onGet('/search').reply(400, {
+            data: {
+                message: 'Bad Request'
+            }
+        });
+
+        const gifs = await getGifsByQuery('Hollowknight');
+
+        expect(gifs.length).toBe(0);
+
+    });
+
 });
