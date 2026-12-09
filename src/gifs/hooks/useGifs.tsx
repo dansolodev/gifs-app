@@ -21,6 +21,7 @@ export const useGifs = (initialPrevTerms: string[] = [], initialGifs: Gif[] = []
 
         const giphys = await getGifsByQuery(term);
         setGiphys(giphys)
+        gifsCahe.current[term] = giphys;
     }
 
     const handleSearch = async (query: string = '') => {
@@ -32,7 +33,9 @@ export const useGifs = (initialPrevTerms: string[] = [], initialGifs: Gif[] = []
         currentTerms.unshift(currentQuery);
         setPreviousTerms(currentTerms);*/
 
-        setPreviousTerms([query, ...previousTerms].slice(0, 8));
+        setPreviousTerms(prev =>
+            prev.includes(query) ? prev : [query, ...prev].slice(0, 8)
+        );
         const giphys = await getGifsByQuery(query);
         setGiphys(giphys)
 
