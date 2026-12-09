@@ -4,8 +4,6 @@ import { getGifsByQuery } from './get-gifs-by-query.actions';
 
 import { giphySearchResponseMock } from './../../../tests/mocks/giphy.response.data';
 import { giphyApi } from '../api/giphy.api';
-import { mockGifs } from '../../mock-data/gifs.mock';
-
 
 describe('getGifsByQuery', () => {
 
