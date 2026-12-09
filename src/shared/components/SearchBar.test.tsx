@@ -25,4 +25,41 @@ describe('SearchBar', () => {
 
         });
     });
+
+    test('should call only once with the last value (debounce)', async () => {
+        const mockOnQuery = vi.fn();
+        render(<SearchBar textButton="Buscar" onQuery={mockOnQuery} />);
+
+        const input = screen.getByRole('textbox');
+        fireEvent.change(input, { target: { value: 't' } });
+        fireEvent.change(input, { target: { value: 'te' } });
+
+        await waitFor(() => {
+            expect(mockOnQuery).toHaveBeenCalledTimes(1);
+            expect(mockOnQuery).toHaveBeenCalledWith('te');
+
+        });
+    });
+
+    test('should call onQuery when button is pressed with an input value', () => {
+        const mockQueryValue = 'test';
+        const mockOnQuery = vi.fn();
+        render(<SearchBar textButton="Buscar" onQuery={mockOnQuery} />);
+
+        const input = screen.getByRole('textbox');
+        fireEvent.change(input, { target: { value: mockQueryValue } });
+
+        const button = screen.getByRole('button')
+        fireEvent.click(button);
+
+        expect(mockOnQuery).toHaveBeenCalledTimes(1);
+        expect(mockOnQuery).toHaveBeenCalledWith(mockQueryValue);
+
+    });
+
+    test('should the input has the correct placeholder value', () => {
+        const mockPlaceholder = "Buscar gif"
+        render(<SearchBar textButton="Buscar" placeholder={mockPlaceholder} onQuery={() => { }} />);
+        expect(screen.getByPlaceholderText(mockPlaceholder)).toBeDefined()
+    });
 });
